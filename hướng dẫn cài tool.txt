@@ -1,0 +1,17 @@
+cd pic-labeler/
+npm install
+npm run build
+npm run dev
+
+----- nếu muốn dùng được button "auto detect cells" ----
+cd backend/
+Tạo môi trường conda install -r requirements.txt
+Cài đặt paddleocr [doc-parser] (all cũng được nhưng cái này cho nhẹ) - ai ko cài được liên hệ Phong nha =))
+
+để chạy backend:
+(trong folder backend/) "uvicorn app:app"
+
+
+
+------------- lưu ý --------------------
+Nhớ chạy cả "npm run dev" - đây là giao diện web sử dụng typescript và "uvicorn app:app" - đây là phần backend sử dụng paddleocr

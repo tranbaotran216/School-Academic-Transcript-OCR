@@ -1,0 +1,9 @@
+﻿flag,count,ratio
+flag_blurry,8,0.00306044376434583
+flag_low_contrast,1111,0.4250191277735272
+flag_too_bright,154,0.05891354246365723
+flag_red_stamp,69,0.026396327467482786
+flag_grid_heavy,953,0.36457536342769703
+flag_skewed,432,0.16526396327467482
+flag_blue_green_background,354,0.135424636572303
+flag_bbox_problem,0,0.0

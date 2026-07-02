@@ -1,0 +1,70 @@
+vocab: ' !"#%&''()*+,-./0123456789:;=?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]_`abcdefghijklmnopqrstuvwxyz{|}ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ–—…'
+device: cuda
+seq_modeling: transformer
+transformer:
+  d_model: 256
+  nhead: 8
+  num_encoder_layers: 6
+  num_decoder_layers: 6
+  dim_feedforward: 2048
+  max_seq_length: 1024
+  pos_dropout: 0.1
+  trans_dropout: 0.1
+optimizer:
+  max_lr: 0.0002
+  pct_start: 0.1
+trainer:
+  batch_size: 16
+  print_every: 50
+  valid_every: 500
+  iters: 12000
+  export: /kaggle/working/vietocr_hocba_runs/recognition_v4_gtbox_balanced/weights/best.pth
+  checkpoint: /kaggle/working/vietocr_hocba_runs/recognition_v4_gtbox_balanced/checkpoints/checkpoint.pth
+  log: /kaggle/working/vietocr_hocba_runs/recognition_v4_gtbox_balanced/train.log
+  metrics: 975
+  checkpoint_every: 500
+dataset:
+  name: hocba_word_v4
+  data_root: /kaggle/working/vietocr_hocba_runs/recognition_v4_gtbox_balanced/data
+  train_annotation: annotations/train_balanced.txt
+  valid_annotation: annotations/valid.txt
+  image_height: 64
+  image_min_width: 32
+  image_max_width: 1024
+dataloader:
+  num_workers: 2
+  pin_memory: true
+aug:
+  image_aug: true
+  masked_language_model: true
+predictor:
+  beamsearch: false
+quiet: false
+pretrain: https://vocr.vn/data/vietocr/vgg_transformer.pth
+weights: https://vocr.vn/data/vietocr/vgg_transformer.pth
+backbone: vgg19_bn
+cnn:
+  pretrained: true
+  ss:
+  - - 2
+    - 2
+  - - 2
+    - 2
+  - - 2
+    - 1
+  - - 2
+    - 1
+  - - 1
+    - 1
+  ks:
+  - - 2
+    - 2
+  - - 2
+    - 2
+  - - 2
+    - 1
+  - - 2
+    - 1
+  - - 1
+    - 1
+  hidden: 256

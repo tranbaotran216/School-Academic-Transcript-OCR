@@ -1,0 +1,11 @@
+paddleocr>=3.0.0
+paddlepaddle>=3.0.0
+vietocr
+torch
+torchvision
+opencv-python
+Pillow
+numpy
+pandas
+PyYAML
+gradio

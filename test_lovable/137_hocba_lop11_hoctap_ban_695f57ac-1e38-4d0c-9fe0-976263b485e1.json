@@ -1,0 +1,14 @@
+{
+  "input_path": "datasets/images/hoctap/137_hocba_lop11_hoctap_ban_695f57ac-1e38-4d0c-9fe0-976263b485e1.jpg",
+  "boxes": [
+    {
+      "label": "cơ bản",
+      "coordinate": [
+        0,
+        0.13399704950294375,
+        76.74498028065167,
+        25.01757686435411
+      ]
+    }
+  ]
+}

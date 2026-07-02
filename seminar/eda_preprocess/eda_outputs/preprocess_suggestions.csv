@@ -1,0 +1,5 @@
+﻿suggestion
+Có nhiều ảnh low contrast: thử CLAHE trên kênh grayscale hoặc L channel trong LAB.
+Nhiều ảnh có đường bảng: thử remove horizontal/vertical line trước OCR hoặc train thêm case có bảng.
+Có ảnh nghiêng: thêm deskew hoặc augmentation rotate nhỏ ±3 độ.
+"Nền xanh/xám rõ: thử white balance, normalize background, hoặc CLAHE."
